@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>강아지 찾기</title>
+</head>
+
+<body>
+    <script>
+        function solution(s, e) {
+            let answer = -1;
+
+            let queue = [[s, 0]];
+            let check = [s];
+            let p = [1, -1, 5]
+
+            function BFS() {
+
+                while (queue) {
+                    let v = queue.pop();
+
+                    if (v[0] === e) {
+                        answer = v[1];
+                        return;
+                    }
+
+                    for (let i = 0; i < 3; i++) {
+                        if (!check.includes(v[0] + p[i])) {
+                            queue.unshift([v[0] + p[i], v[1] + 1])
+                            check.push(v[0] + p[i]);
+                        }
+                    }
+                }
+            }
+
+            BFS();
+
+            return answer;
+        }
+        console.log(solution(5, 14)); // 3
+        console.log(solution(8, 3)); //5
+        console.log(solution(38, 360)); //66
+    </script>
+</body>
+
+</html>
