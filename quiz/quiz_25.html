@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>삽입 정렬 - 카카오 기출문제 </title>
+</head>
+
+<body>
+    <script>
+        function solution(size, arr) {
+            let answer = [0, 0, 0, 0, 0];
+
+            for (let i = 0; i < arr.length; i++) {
+                if (answer.includes(arr[i])) {
+                    let index;
+                    for (let j = 0; j < size; j++) {
+                        if (arr[i] == answer[j]) {
+                            index = j;
+                        }
+                    }
+                    let j
+                    for (j = index - 1; j >= 0; j--) {
+                        answer[j + 1] = answer[j];
+                    }
+                    answer[j + 1] = arr[i]
+                } else {
+                    for (let l = size - 1; l > 0; l--) {
+                        answer[l] = answer[l - 1];
+                    }
+                    answer[0] = arr[i];
+                }
+                console.log(answer);
+            }
+
+            return answer;
+        }
+
+        function solution1(size, arr) {
+            let answer = Array.from({ length: size }, () => 0);
+
+            for (let x of arr) {
+                let pos = -1;
+                for (let i = 0; i < size; i++) {
+                    if (x === answer[i]) {
+                        pos = i;
+                    }
+                }
+                // if (pos === -1) {
+                //     for (let j = size - 1; j > 0; j--) {
+                //         answer[j] = answer[j - 1]
+                //     }
+                // } else {
+                //     for (let j = pos; j > 0; j--) {
+                //         answer[j] = answer[j - 1];
+                //     }
+                // }
+                // answer[0] = x;
+
+
+                if (pos === -1) {
+                    answer.unshift(x);
+                    answer.pop();
+                } else {
+                    answer.splice(pos, 1)
+                    answer.unshift(x);
+                }
+            }
+
+            return answer;
+        }
+
+        let arr = [1, 2, 3, 2, 6, 2, 3, 5, 7]
+        console.log(solution(5, arr));
+    </script>
+</body>
+
+</html>
